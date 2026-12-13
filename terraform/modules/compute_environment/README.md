@@ -25,6 +25,7 @@ It will use the second available ephemeral storage device as SWAP drive.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| allocation\_strategy | BEST\_FIT, BEST\_FIT\_PROGRESSIVE, SPOT\_CAPACITY\_OPTIMIZED or SPOT\_PRICE\_CAPACITY\_OPTIMIZED; `null` keeps the AWS default (BEST\_FIT). Changing it replaces the compute environment. | `string` | `null` | no |
 | bid\_percentage | n/a | `number` | `100` | no |
 | compute\_environment\_name | n/a | `string` | `"ephemeral_storage"` | no |
 | ebs\_volume\_size | n/a | `number` | `8` | no |

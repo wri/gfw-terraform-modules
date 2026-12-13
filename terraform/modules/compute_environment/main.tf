@@ -74,6 +74,11 @@ resource "aws_batch_compute_environment" "default" {
 
     type = var.launch_type
     tags = local.tags
+
+    # null keeps the AWS default (BEST_FIT) and plans the same as leaving the
+    # argument out, so existing compute environments are unchanged.
+    # Changing it replaces the compute environment.
+    allocation_strategy = var.allocation_strategy
   }
 
   lifecycle {

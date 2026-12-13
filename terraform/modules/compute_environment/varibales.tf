@@ -68,3 +68,17 @@ variable "compute_environment_name" {
   type    = string
   default = "ephemeral_storage"
 }
+
+variable "allocation_strategy" {
+  type        = string
+  default     = null
+  description = "BEST_FIT, BEST_FIT_PROGRESSIVE, SPOT_CAPACITY_OPTIMIZED or SPOT_PRICE_CAPACITY_OPTIMIZED. null leaves the AWS default (BEST_FIT). Changing it replaces the compute environment."
+
+  validation {
+    condition = contains(
+      ["", "BEST_FIT", "BEST_FIT_PROGRESSIVE", "SPOT_CAPACITY_OPTIMIZED", "SPOT_PRICE_CAPACITY_OPTIMIZED"],
+      var.allocation_strategy == null ? "" : var.allocation_strategy
+    )
+    error_message = "The allocation_strategy must be BEST_FIT, BEST_FIT_PROGRESSIVE, SPOT_CAPACITY_OPTIMIZED or SPOT_PRICE_CAPACITY_OPTIMIZED."
+  }
+}
