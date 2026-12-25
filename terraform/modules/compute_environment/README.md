@@ -22,7 +22,7 @@ compute environment on Graviton.
 
 | Name | Version |
 |------|---------|
-| aws | >= 2.45, < 4 |
+| aws | >= 4.21, < 5 |
 | local | n/a |
 | template | n/a |
 
@@ -31,6 +31,7 @@ compute environment on Graviton.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | allocation\_strategy | BEST\_FIT, BEST\_FIT\_PROGRESSIVE, SPOT\_CAPACITY\_OPTIMIZED or SPOT\_PRICE\_CAPACITY\_OPTIMIZED; `null` keeps the AWS default (BEST\_FIT). Changing it replaces the compute environment. | `string` | `null` | no |
+| ami\_id | ID of the ECS-optimized AMI to use, which must match `architecture`. `null` uses the newest one, so applying after AWS releases a new AMI replaces the compute environment and terminates its running jobs. Changing it does the same. | `string` | `null` | no |
 | architecture | CPU architecture for the compute environment's AMI and instances: "x86_64" or "arm64" (Graviton). When "arm64", instance\_types must also be overridden with Graviton instance types. | `string` | `"x86_64"` | no |
 | bid\_percentage | n/a | `number` | `100` | no |
 | compute\_environment\_name | n/a | `string` | `"ephemeral_storage"` | no |

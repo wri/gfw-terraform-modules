@@ -33,6 +33,12 @@ variable "architecture" {
   default     = "x86_64"
 }
 
+variable "ami_id" {
+  type        = string
+  description = "ID of the ECS-optimized AMI to use, which must match architecture. null uses the newest one, so applying after AWS releases a new AMI replaces the compute environment and terminates its running jobs. Changing it does the same."
+  default     = null
+}
+
 variable "instance_types" {
   type = list(string)
   default = [
